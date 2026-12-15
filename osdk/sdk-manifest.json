@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-bim-editor-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiBimEditor",
+  "ontologySha256": "6b767def112ee0d99b049629ed5e992ec748c91243fc3169433e306c47af596a",
+  "ontologyMetadataSha256": "9cbb4f8f65770452df4e56802d06cf1c51d763e75041d964beebf2a50fae0a56",
+  "sdkTreeSha256": "2424dd294654b3cded050c92366b181f5b0205fa975ce8ac4e1edda6ddcc1a47",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "c3557ebc982080a7c8a73abb1973fefd3a2dbe1fadf8de78ca0498c6747ab3e5"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "32ef37b71f46ace397e3a75f717cf2784de7bb4dbadb7db73ed24a3a55594657"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "5aec61db3dc74c679e36d0bdfbafb3ee86f3bb3c8f4dca3a466ab6652ce7ff00"
+    },
+    {
+      "path": "sdk/ontology/actions/bindExternalIntegration.ts",
+      "sha256": "65fc0b18d4365f37cd08655a9a9179d26dcce1ad142560725205869f3726c918"
+    },
+    {
+      "path": "sdk/ontology/actions/configureUiPanel.ts",
+      "sha256": "388a62431328704842e1f57bbe1fc1f7296ffe5a6eed23d74c5a9856de95f4b3"
+    },
+    {
+      "path": "sdk/ontology/actions/createBimProject.ts",
+      "sha256": "993d06178beec7586c2d749376b86b05c77b45e8f4b942d2a33909623d94b75b"
+    },
+    {
+      "path": "sdk/ontology/actions/defineFamilyParametric.ts",
+      "sha256": "15d03f1a5c2b7892277f07ff63a551e6a2e729b0f3cdfaa5a0b3fa1232e8f94f"
+    },
+    {
+      "path": "sdk/ontology/actions/startInteractionSession.ts",
+      "sha256": "80967964e312d1e7d1c4e7cc4f394747a002c7590317edb6e3aee0c130f1339e"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c3750a6e3932c7c9414e75d43020bf9713efc9874360f334e86fc4701ebf1f15"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "941e639f7ac53435e93e8c65453770b31797d34b2c5d70e74bd5eafa9131828a"
+    },
+    {
+      "path": "sdk/ontology/objects/BimProject.ts",
+      "sha256": "69d4d2d4f4e41ca025c88eb2b544fd706b3547d2f265d5de01552e386202a95b"
+    },
+    {
+      "path": "sdk/ontology/objects/FamilyDefinition.ts",
+      "sha256": "24cea6f2e3fdcb324dbb52dad8b5c93567cf27d33911ffc6d045927bdad2340e"
+    },
+    {
+      "path": "sdk/ontology/objects/IntegrationBinding.ts",
+      "sha256": "3499b81854bcbe745aa33a4816ce355db9b5bdffa165e4edf0d294591e14446e"
+    },
+    {
+      "path": "sdk/ontology/objects/InteractionSession.ts",
+      "sha256": "a574b70a7c58b56b7cdfe445d2aa6e11c4bbf0522161f714db988c4e3c5cc86a"
+    },
+    {
+      "path": "sdk/ontology/objects/UiPanelConfig.ts",
+      "sha256": "e6d67e63760adf685dd027256015162618c849a791fd91d5ac4743bc0e93d538"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
