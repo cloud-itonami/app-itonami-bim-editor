@@ -2,9 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FamilyDefinition } from './FamilyDefinition.js';
-import type { InteractionSession } from './InteractionSession.js';
 import type { IntegrationBinding } from './IntegrationBinding.js';
-import type { UiPanelConfig } from './UiPanelConfig.js';
+import type { InteractionSession } from './InteractionSession.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,38 +21,43 @@ import type {
 
 export namespace BimProject {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'domainSlug'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'isicRev5Code'
+    | 'ifcSchemaVersion'
+    | 'isArchived'
+    | 'lastModifiedAt'
+    | 'ontologyVerificationState'
     | 'projectName'
+    | 'repositoryAnchorId'
+    | 'totalElementCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly families: FamilyDefinition.ObjectSet;
-    readonly integrationBindings: IntegrationBinding.ObjectSet;
-    readonly interactionSessions: InteractionSession.ObjectSet;
-    readonly panelConfigs: UiPanelConfig.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly childBindings: $SingleLinkAccessor<IntegrationBinding>;
+    readonly childSessions: $SingleLinkAccessor<InteractionSession>;
+    readonly parentProject: FamilyDefinition.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DomainSlug'
+     *   display name: 'CreatedAt'
      */
-    readonly domainSlug: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -79,21 +85,45 @@ export namespace BimProject {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IfcSchemaVersion'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ifcSchemaVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsicRev5Code'
+     *   display name: 'IsArchived'
      */
-    readonly isicRev5Code: $PropType['string'] | undefined;
+    readonly isArchived: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastModifiedAt'
+     */
+    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ProjectName'
      */
     readonly projectName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalElementCount'
+     */
+    readonly totalElementCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -136,7 +166,7 @@ export interface BimProject extends $ObjectTypeDefinition {
     strictProps: BimProject.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BimProject';
-    description: 'A top-level building information modeling project that aggregates families, interactions, and authored building models.';
+    description: 'A top-level building information modelling project authored in the editor workspace.';
     displayName: 'BIM Project';
     icon: {
       type: 'blueprint';
@@ -145,16 +175,17 @@ export interface BimProject extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      families: $ObjectMetadata.Link<FamilyDefinition, true>;
-      integrationBindings: $ObjectMetadata.Link<IntegrationBinding, true>;
-      interactionSessions: $ObjectMetadata.Link<InteractionSession, true>;
-      panelConfigs: $ObjectMetadata.Link<UiPanelConfig, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      childBindings: $ObjectMetadata.Link<IntegrationBinding, false>;
+      childSessions: $ObjectMetadata.Link<InteractionSession, false>;
+      parentProject: $ObjectMetadata.Link<FamilyDefinition, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -163,15 +194,15 @@ export interface BimProject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DomainSlug'
+       *   display name: 'CreatedAt'
        */
-      domainSlug: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,21 +230,45 @@ export interface BimProject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IfcSchemaVersion'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ifcSchemaVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsicRev5Code'
+       *   display name: 'IsArchived'
        */
-      isicRev5Code: $PropertyDef<'string', 'nullable', 'single'>;
+      isArchived: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastModifiedAt'
+       */
+      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ProjectName'
        */
       projectName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalElementCount'
+       */
+      totalElementCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

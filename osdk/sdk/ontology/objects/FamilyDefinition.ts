@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { BimProject } from './BimProject.js';
-import type { InteractionSession } from './InteractionSession.js';
+import type { IntegrationBinding } from './IntegrationBinding.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +18,45 @@ import type {
 
 export namespace FamilyDefinition {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'defaultMaterialDensity'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'familyName'
     | 'governanceStatus'
     | 'ifcClass'
-    | 'lastModified'
-    | 'parameterCount'
+    | 'ontologyVerificationState'
+    | 'parametricCount'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentProject: $SingleLinkAccessor<BimProject>;
-    readonly selectingSession: $SingleLinkAccessor<InteractionSession>;
+    readonly childBindings: $SingleLinkAccessor<IntegrationBinding>;
+    readonly childFamilies: $SingleLinkAccessor<BimProject>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DefaultMaterialDensity'
+     */
+    readonly defaultMaterialDensity: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +96,21 @@ export namespace FamilyDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'LastModified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastModified: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParameterCount'
+     *   display name: 'ParametricCount'
      */
-    readonly parameterCount: $PropType['integer'] | undefined;
+    readonly parametricCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +153,7 @@ export interface FamilyDefinition extends $ObjectTypeDefinition {
     strictProps: FamilyDefinition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FamilyDefinition';
-    description: 'A parametric family definition used in the building model, authored via the family_editor module.';
+    description: 'A parametric building element family (e.g. door, wall, beam) defined within a BIM project.';
     displayName: 'Family Definition';
     icon: {
       type: 'blueprint';
@@ -141,14 +162,14 @@ export interface FamilyDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentProject: $ObjectMetadata.Link<BimProject, false>;
-      selectingSession: $ObjectMetadata.Link<InteractionSession, false>;
+      childBindings: $ObjectMetadata.Link<IntegrationBinding, false>;
+      childFamilies: $ObjectMetadata.Link<BimProject, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +178,21 @@ export interface FamilyDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DefaultMaterialDensity'
+       */
+      defaultMaterialDensity: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,15 +232,21 @@ export interface FamilyDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastModified'
+       *   display name: 'OntologyVerificationState'
        */
-      lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParameterCount'
+       *   display name: 'ParametricCount'
        */
-      parameterCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      parametricCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

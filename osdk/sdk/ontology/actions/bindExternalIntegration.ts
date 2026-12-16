@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace bindExternalIntegration {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    bindingProtocol: {
-      displayName: 'BindingProtocol';
+    bindingType: {
+      displayName: 'BindingType';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -28,6 +34,12 @@ export namespace bindExternalIntegration {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    endpointUrl: {
+      displayName: 'EndpointUrl';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     entityId: {
       displayName: 'EntityId';
@@ -47,22 +59,22 @@ export namespace bindExternalIntegration {
       nullable: false;
       type: 'string';
     };
-    isEnabled: {
-      displayName: 'IsEnabled';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
     lastSyncedAt: {
       displayName: 'LastSyncedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    targetService: {
-      displayName: 'TargetService';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,14 +92,18 @@ export namespace bindExternalIntegration {
   };
 
   /**
-   * Establishes a new integration binding between the editor and an external BIM service.
+   * Establishes a new integration binding between the BIM editor and an external service, enforcing egress policy.
    */
   export interface Params {
-    readonly bindingProtocol: ActionParam.PrimitiveType<'string'>;
+    readonly bindingType: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly endpointUrl: ActionParam.PrimitiveType<'string'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -95,11 +111,11 @@ export namespace bindExternalIntegration {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEnabled: ActionParam.PrimitiveType<'boolean'>;
+    readonly lastSyncedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly lastSyncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly targetService: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace bindExternalIntegration {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Establishes a new integration binding between the editor and an external BIM service.
+     * Establishes a new integration binding between the BIM editor and an external service, enforcing egress policy.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: bindExternalIntegration.Params,
@@ -124,28 +140,30 @@ export namespace bindExternalIntegration {
 }
 
 /**
- * Establishes a new integration binding between the editor and an external BIM service.
+ * Establishes a new integration binding between the BIM editor and an external service, enforcing egress policy.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} bindingProtocol
+ * @param {ActionParam.PrimitiveType<"string">} bindingType
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} endpointUrl
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isEnabled
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastSyncedAt]
- * @param {ActionParam.PrimitiveType<"string">} targetService
+ * @param {ActionParam.PrimitiveType<"timestamp">} lastSyncedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface bindExternalIntegration extends ActionDefinition<bindExternalIntegration.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'bindExternalIntegration';
-    description: 'Establishes a new integration binding between the editor and an external BIM service.';
+    description: 'Establishes a new integration binding between the BIM editor and an external service, enforcing egress policy.';
     displayName: 'Bind External Integration';
     modifiedEntities: {
       IntegrationBinding: {

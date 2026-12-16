@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-bim-editor-v1",
   "ontologyApiName": "cloudItonamiAppItonamiBimEditor",
-  "ontologySha256": "6b767def112ee0d99b049629ed5e992ec748c91243fc3169433e306c47af596a",
-  "ontologyMetadataSha256": "9cbb4f8f65770452df4e56802d06cf1c51d763e75041d964beebf2a50fae0a56",
-  "sdkTreeSha256": "2424dd294654b3cded050c92366b181f5b0205fa975ce8ac4e1edda6ddcc1a47",
-  "fileCount": 18,
+  "ontologySha256": "00a15a4862fa9bd704a4b1b2443f011423736805aca32c7fe1514977b3d99ee3",
+  "ontologyMetadataSha256": "85ec86a3a120812cd02ca6c2916c5ebbde93ae21162dfe4ec7008ffd03705c87",
+  "sdkTreeSha256": "0d5c752eeb60f0d7cb2962c7c354758e7149d3abc2f8c4566a864b7be3730760",
+  "fileCount": 20,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "32ef37b71f46ace397e3a75f717cf2784de7bb4dbadb7db73ed24a3a55594657"
+      "sha256": "29d83b9c8b1061d8aecd2bb66e7d3b9cc190ef695f1754c136cf79e02b5cef32"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,23 +20,23 @@
     },
     {
       "path": "sdk/ontology/actions/bindExternalIntegration.ts",
-      "sha256": "65fc0b18d4365f37cd08655a9a9179d26dcce1ad142560725205869f3726c918"
+      "sha256": "98f9ebf5069cf2b92dc19a925f6c69d6fcf13f9e8c2dc9f4ebc25b5226256cae"
     },
     {
       "path": "sdk/ontology/actions/configureUiPanel.ts",
-      "sha256": "388a62431328704842e1f57bbe1fc1f7296ffe5a6eed23d74c5a9856de95f4b3"
+      "sha256": "4deacaa139bdb3f36ff7163d03d6bd7df3bdf17123bbf60f33684bb77a0c7acb"
     },
     {
       "path": "sdk/ontology/actions/createBimProject.ts",
-      "sha256": "993d06178beec7586c2d749376b86b05c77b45e8f4b942d2a33909623d94b75b"
+      "sha256": "748649fe56ea5a5bbf17398c7d10bd6f1e6abcdef6310a5449e15c29c835079c"
     },
     {
       "path": "sdk/ontology/actions/defineFamilyParametric.ts",
-      "sha256": "15d03f1a5c2b7892277f07ff63a551e6a2e729b0f3cdfaa5a0b3fa1232e8f94f"
+      "sha256": "6aaba9c166cc0a8ff6c8570808d72e9d4c599baa2a9fa4528b0a70716e572347"
     },
     {
       "path": "sdk/ontology/actions/startInteractionSession.ts",
-      "sha256": "80967964e312d1e7d1c4e7cc4f394747a002c7590317edb6e3aee0c130f1339e"
+      "sha256": "1b00474ad83421e5053d38da1a5fa7b6a27789a2b0c02429e47253c2ab1efd46"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,31 +48,39 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "c3750a6e3932c7c9414e75d43020bf9713efc9874360f334e86fc4701ebf1f15"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "941e639f7ac53435e93e8c65453770b31797d34b2c5d70e74bd5eafa9131828a"
+      "sha256": "7fd90f5e258d28b64210d2c1e9f830afb53780c00abcbc2a5fb75ce81819f3b7"
     },
     {
       "path": "sdk/ontology/objects/BimProject.ts",
-      "sha256": "69d4d2d4f4e41ca025c88eb2b544fd706b3547d2f265d5de01552e386202a95b"
+      "sha256": "24ca36f2e5ee9f2bdb91855d7e1f5f23d9ccc6c119b7b8221cff5bf7811b8e87"
     },
     {
       "path": "sdk/ontology/objects/FamilyDefinition.ts",
-      "sha256": "24cea6f2e3fdcb324dbb52dad8b5c93567cf27d33911ffc6d045927bdad2340e"
+      "sha256": "856da67be1d3ed2a8a1c8f2ae06f32a3a0419ffa514ca691aa525abef47460c3"
     },
     {
       "path": "sdk/ontology/objects/IntegrationBinding.ts",
-      "sha256": "3499b81854bcbe745aa33a4816ce355db9b5bdffa165e4edf0d294591e14446e"
+      "sha256": "22e29d06bd180a7cf0ee2fdb3be4c31c54b0fc077f9e1da05a61efc3b50de318"
     },
     {
       "path": "sdk/ontology/objects/InteractionSession.ts",
-      "sha256": "a574b70a7c58b56b7cdfe445d2aa6e11c4bbf0522161f714db988c4e3c5cc86a"
+      "sha256": "5352d169a0185c44c73a23b2cae519152834dbc09eaafe7e63490687a314c0dc"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "2f565c85dc29fd57dbf3fc489a2037bcddf20f511c6e944171a6742efaacce1f"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "c8672609546c78f351148e589096637d5f8207ab2e8563809b9e6c343a9febff"
     },
     {
       "path": "sdk/ontology/objects/UiPanelConfig.ts",
-      "sha256": "e6d67e63760adf685dd027256015162618c849a791fd91d5ac4743bc0e93d538"
+      "sha256": "4f6f171b5806a21017216b902b10383f9a84d87ad2daf9540336d460233f8104"
     },
     {
       "path": "sdk/ontology/queries.ts",

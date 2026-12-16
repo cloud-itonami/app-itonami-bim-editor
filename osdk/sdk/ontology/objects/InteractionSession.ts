@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { BimProject } from './BimProject.js';
-import type { FamilyDefinition } from './FamilyDefinition.js';
+import type { UiPanelConfig } from './UiPanelConfig.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +18,40 @@ import type {
 
 export namespace InteractionSession {
   export type PropertyKeys =
+    | 'actionCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'selectionCount'
-    | 'sessionState'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sessionMode'
     | 'startedAt'
     | 'updatedAt'
     | 'validationDigest'
-    | 'viewportMode';
+    | 'viewportZoomLevel';
 
   export interface Links {
-    readonly parentProject: $SingleLinkAccessor<BimProject>;
-    readonly selectedFamilies: FamilyDefinition.ObjectSet;
+    readonly childPanels: $SingleLinkAccessor<UiPanelConfig>;
+    readonly parentProject: BimProject.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActionCount'
+     */
+    readonly actionCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,15 +85,27 @@ export namespace InteractionSession {
     /**
      *   property status: active
      *
-     *   display name: 'SelectionCount'
+     *   display name: 'IsActive'
      */
-    readonly selectionCount: $PropType['integer'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionState'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sessionState: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SessionMode'
+     */
+    readonly sessionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,9 +127,9 @@ export namespace InteractionSession {
     /**
      *   property status: active
      *
-     *   display name: 'ViewportMode'
+     *   display name: 'ViewportZoomLevel'
      */
-    readonly viewportMode: $PropType['string'] | undefined;
+    readonly viewportZoomLevel: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -132,7 +160,7 @@ export interface InteractionSession extends $ObjectTypeDefinition {
     strictProps: InteractionSession.StrictProps;
     requiredProps: 'entityId';
     apiName: 'InteractionSession';
-    description: 'A user interaction session within the editor that captures viewport events, selection state, and orchestration commands.';
+    description: 'An active editor interaction session capturing user actions and viewport state.';
     displayName: 'Interaction Session';
     icon: {
       type: 'blueprint';
@@ -141,19 +169,31 @@ export interface InteractionSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentProject: $ObjectMetadata.Link<BimProject, false>;
-      selectedFamilies: $ObjectMetadata.Link<FamilyDefinition, true>;
+      childPanels: $ObjectMetadata.Link<UiPanelConfig, false>;
+      parentProject: $ObjectMetadata.Link<BimProject, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActionCount'
+       */
+      actionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,15 +227,27 @@ export interface InteractionSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SelectionCount'
+       *   display name: 'IsActive'
        */
-      selectionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionState'
+       *   display name: 'OntologyVerificationState'
        */
-      sessionState: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SessionMode'
+       */
+      sessionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,9 +269,9 @@ export interface InteractionSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ViewportMode'
+       *   display name: 'ViewportZoomLevel'
        */
-      viewportMode: $PropertyDef<'string', 'nullable', 'single'>;
+      viewportZoomLevel: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.InteractionSession';
     status: 'ACTIVE';

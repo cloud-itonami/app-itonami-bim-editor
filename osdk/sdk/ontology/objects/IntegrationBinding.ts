@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { BimProject } from './BimProject.js';
+import type { FamilyDefinition } from './FamilyDefinition.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +18,38 @@ import type {
 
 export namespace IntegrationBinding {
   export type PropertyKeys =
-    | 'bindingProtocol'
+    | 'bindingType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'endpointUrl'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEnabled'
     | 'lastSyncedAt'
-    | 'targetService'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentProject: $SingleLinkAccessor<BimProject>;
+    readonly parentFamily: FamilyDefinition.ObjectSet;
+    readonly parentProject: BimProject.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BindingProtocol'
+     *   display name: 'BindingType'
      */
-    readonly bindingProtocol: $PropType['string'] | undefined;
+    readonly bindingType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,6 +62,12 @@ export namespace IntegrationBinding {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EndpointUrl'
+     */
+    readonly endpointUrl: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +89,21 @@ export namespace IntegrationBinding {
     /**
      *   property status: active
      *
-     *   display name: 'IsEnabled'
-     */
-    readonly isEnabled: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'LastSyncedAt'
      */
     readonly lastSyncedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetService'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly targetService: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +146,7 @@ export interface IntegrationBinding extends $ObjectTypeDefinition {
     strictProps: IntegrationBinding.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IntegrationBinding';
-    description: 'A binding record that connects the editor app to external services such as kotoba-lang/bim, IFC exchange, or cloud collaboration.';
+    description: 'A binding connecting the BIM editor to an external service or data source.';
     displayName: 'Integration Binding';
     icon: {
       type: 'blueprint';
@@ -139,13 +155,14 @@ export interface IntegrationBinding extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentProject: $ObjectMetadata.Link<BimProject, false>;
+      parentFamily: $ObjectMetadata.Link<FamilyDefinition, true>;
+      parentProject: $ObjectMetadata.Link<BimProject, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +171,15 @@ export interface IntegrationBinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BindingProtocol'
+       *   display name: 'BindingType'
        */
-      bindingProtocol: $PropertyDef<'string', 'nullable', 'single'>;
+      bindingType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -169,6 +192,12 @@ export interface IntegrationBinding extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EndpointUrl'
+       */
+      endpointUrl: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +219,21 @@ export interface IntegrationBinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEnabled'
-       */
-      isEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'LastSyncedAt'
        */
       lastSyncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetService'
+       *   display name: 'OntologyVerificationState'
        */
-      targetService: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
