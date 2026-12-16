@@ -2,7 +2,7 @@
   "actionTypes": {
     "bind-external-integration": {
       "apiName": "bind-external-integration",
-      "description": "Establishes a new integration binding between the editor and an external BIM service.",
+      "description": "Establishes a new integration binding between the BIM editor and an external service, enforcing egress policy.",
       "displayName": "Bind External Integration",
       "operations": [
         {
@@ -11,13 +11,22 @@
         }
       ],
       "parameters": {
-        "bindingProtocol": {
+        "bindingType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BindingProtocol",
+          "displayName": "BindingType",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -35,6 +44,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "endpointUrl": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EndpointUrl",
           "required": true,
           "typeClasses": []
         },
@@ -109,31 +127,31 @@
             }
           }
         },
-        "isEnabled": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsEnabled",
-          "required": true,
-          "typeClasses": []
-        },
         "lastSyncedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "LastSyncedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "targetService": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetService",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -160,7 +178,7 @@
     },
     "configure-ui-panel": {
       "apiName": "configure-ui-panel",
-      "description": "Updates visibility, layout order, and CSS class for a workspace panel.",
+      "description": "Updates the visibility, dock position, or width of an editor UI panel.",
       "displayName": "Configure UI Panel",
       "operations": [
         {
@@ -169,6 +187,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -178,13 +205,13 @@
           "required": true,
           "typeClasses": []
         },
-        "cssClass": {
+        "dockPosition": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CssClass",
-          "required": false,
+          "displayName": "DockPosition",
+          "required": true,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -276,22 +303,49 @@
           "required": true,
           "typeClasses": []
         },
-        "layoutOrder": {
+        "lastConfiguredAt": {
           "dataType": {
-            "type": "integer"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "LayoutOrder",
-          "required": true,
+          "displayName": "LastConfiguredAt",
+          "required": false,
           "typeClasses": []
         },
-        "panelName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PanelName",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "panelId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PanelId",
           "required": true,
+          "typeClasses": []
+        },
+        "panelWidthPx": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PanelWidthPx",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -318,7 +372,7 @@
     },
     "create-bim-project": {
       "apiName": "create-bim-project",
-      "description": "Creates a new BIM project with ISIC Rev.5 classification and domain slug assignment.",
+      "description": "Initialises a new BIM project with a specified IFC schema version and project name.",
       "displayName": "Create BIM Project",
       "operations": [
         {
@@ -327,21 +381,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "domainSlug": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DomainSlug",
           "required": true,
           "typeClasses": []
         },
@@ -425,22 +479,40 @@
             }
           }
         },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
-        "isicRev5Code": {
+        "ifcSchemaVersion": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "IsicRev5Code",
+          "displayName": "IfcSchemaVersion",
           "required": true,
+          "typeClasses": []
+        },
+        "isArchived": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsArchived",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastModifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastModifiedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "projectName": {
@@ -449,6 +521,24 @@
           },
           "description": "",
           "displayName": "ProjectName",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "totalElementCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TotalElementCount",
           "required": true,
           "typeClasses": []
         },
@@ -476,8 +566,8 @@
     },
     "define-family-parametric": {
       "apiName": "define-family-parametric",
-      "description": "Creates or updates a parametric family definition with IFC class mapping.",
-      "displayName": "Define Family Parameters",
+      "description": "Creates or updates a parametric family definition within a BIM project, setting IFC class and material density.",
+      "displayName": "Define Family Parametric",
       "operations": [
         {
           "objectTypeApiName": "FamilyDefinition",
@@ -485,6 +575,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -492,6 +591,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "defaultMaterialDensity": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DefaultMaterialDensity",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -592,22 +700,31 @@
           "required": true,
           "typeClasses": []
         },
-        "lastModified": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastModified",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "parameterCount": {
+        "parametricCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "ParameterCount",
+          "displayName": "ParametricCount",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -634,7 +751,7 @@
     },
     "start-interaction-session": {
       "apiName": "start-interaction-session",
-      "description": "Initiates a new editor interaction session bound to a project viewport.",
+      "description": "Opens a new editor interaction session in the specified mode against a BIM project.",
       "displayName": "Start Interaction Session",
       "operations": [
         {
@@ -643,6 +760,24 @@
         }
       ],
       "parameters": {
+        "actionCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ActionCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -732,21 +867,39 @@
             }
           }
         },
-        "selectionCount": {
+        "isActive": {
           "dataType": {
-            "type": "integer"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "SelectionCount",
+          "displayName": "IsActive",
           "required": true,
           "typeClasses": []
         },
-        "sessionState": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SessionState",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sessionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SessionMode",
           "required": true,
           "typeClasses": []
         },
@@ -777,12 +930,12 @@
           "required": true,
           "typeClasses": []
         },
-        "viewportMode": {
+        "viewportZoomLevel": {
           "dataType": {
-            "type": "string"
+            "type": "double"
           },
           "description": "",
-          "displayName": "ViewportMode",
+          "displayName": "ViewportZoomLevel",
           "required": true,
           "typeClasses": []
         }
@@ -793,117 +946,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-bim-editor under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BimProject": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -912,35 +1057,47 @@
       },
       "linkTypes": [
         {
-          "apiName": "families",
+          "apiName": "parentProject",
           "cardinality": "MANY",
-          "displayName": "families",
-          "linkTypeRid": "ri.BimProject.project-contains-family.FamilyDefinition",
+          "displayName": "parentProject",
+          "linkTypeRid": "ri.BimProject.contains-family-definition.FamilyDefinition",
           "objectTypeApiName": "FamilyDefinition",
           "status": "ACTIVE"
         },
         {
-          "apiName": "interactionSessions",
-          "cardinality": "MANY",
-          "displayName": "interactionSessions",
-          "linkTypeRid": "ri.BimProject.project-has-interaction.InteractionSession",
-          "objectTypeApiName": "InteractionSession",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "integrationBindings",
-          "cardinality": "MANY",
-          "displayName": "integrationBindings",
-          "linkTypeRid": "ri.BimProject.project-binds-integration.IntegrationBinding",
+          "apiName": "childBindings",
+          "cardinality": "ONE",
+          "displayName": "childBindings",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.IntegrationBinding.binds-to-project.BimProject",
           "objectTypeApiName": "IntegrationBinding",
           "status": "ACTIVE"
         },
         {
-          "apiName": "panelConfigs",
-          "cardinality": "MANY",
-          "displayName": "panelConfigs",
-          "linkTypeRid": "ri.BimProject.project-renders-panel.UiPanelConfig",
-          "objectTypeApiName": "UiPanelConfig",
+          "apiName": "childSessions",
+          "cardinality": "ONE",
+          "displayName": "childSessions",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.InteractionSession.operates-on-project.BimProject",
+          "objectTypeApiName": "InteractionSession",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.bim-authoring-workspace-to-repository-anchor.BimProject",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.bim-authoring-workspace-to-canonical-parent.BimProject",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -948,7 +1105,7 @@
         "aliases": [],
         "apiName": "BimProject",
         "datasources": [],
-        "description": "A top-level building information modeling project that aggregates families, interactions, and authored building models.",
+        "description": "A top-level building information modelling project authored in the editor workspace.",
         "displayName": "BIM Project",
         "icon": {
           "color": "#2D72D2",
@@ -958,24 +1115,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.BimProject.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BimProject.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "domainSlug": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DomainSlug",
-            "rid": "ri.BimProject.domainSlug",
+            "displayName": "CreatedAt",
+            "rid": "ri.BimProject.createdAt",
             "status": {
               "type": "active"
             },
@@ -1030,24 +1187,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "ifcSchemaVersion": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsActive",
-            "rid": "ri.BimProject.isActive",
+            "displayName": "IfcSchemaVersion",
+            "rid": "ri.BimProject.ifcSchemaVersion",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isicRev5Code": {
+          "isArchived": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsArchived",
+            "rid": "ri.BimProject.isArchived",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastModifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastModifiedAt",
+            "rid": "ri.BimProject.lastModifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IsicRev5Code",
-            "rid": "ri.BimProject.isicRev5Code",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BimProject.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1060,6 +1241,30 @@
             },
             "displayName": "ProjectName",
             "rid": "ri.BimProject.projectName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BimProject.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalElementCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TotalElementCount",
+            "rid": "ri.BimProject.totalElementCount",
             "status": {
               "type": "active"
             },
@@ -1100,7 +1305,7 @@
     "FamilyDefinition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1109,21 +1314,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentProject",
+          "apiName": "childFamilies",
           "cardinality": "ONE",
-          "displayName": "parentProject",
+          "displayName": "childFamilies",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BimProject.project-contains-family.FamilyDefinition",
+          "linkTypeRid": "ri.BimProject.contains-family-definition.FamilyDefinition",
           "objectTypeApiName": "BimProject",
           "status": "ACTIVE"
         },
         {
-          "apiName": "selectingSession",
+          "apiName": "childBindings",
           "cardinality": "ONE",
-          "displayName": "selectingSession",
+          "displayName": "childBindings",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.InteractionSession.interaction-selects-family.FamilyDefinition",
-          "objectTypeApiName": "InteractionSession",
+          "linkTypeRid": "ri.IntegrationBinding.references-family-in-binding.FamilyDefinition",
+          "objectTypeApiName": "IntegrationBinding",
           "status": "ACTIVE"
         }
       ],
@@ -1131,7 +1336,7 @@
         "aliases": [],
         "apiName": "FamilyDefinition",
         "datasources": [],
-        "description": "A parametric family definition used in the building model, authored via the family_editor module.",
+        "description": "A parametric building element family (e.g. door, wall, beam) defined within a BIM project.",
         "displayName": "Family Definition",
         "icon": {
           "color": "#2D72D2",
@@ -1141,12 +1346,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FamilyDefinition.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.FamilyDefinition.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "defaultMaterialDensity": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DefaultMaterialDensity",
+            "rid": "ri.FamilyDefinition.defaultMaterialDensity",
             "status": {
               "type": "active"
             },
@@ -1225,24 +1454,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModified": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastModified",
-            "rid": "ri.FamilyDefinition.lastModified",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FamilyDefinition.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "parameterCount": {
+          "parametricCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "ParameterCount",
-            "rid": "ri.FamilyDefinition.parameterCount",
+            "displayName": "ParametricCount",
+            "rid": "ri.FamilyDefinition.parametricCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FamilyDefinition.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1283,7 +1524,7 @@
     "IntegrationBinding": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1293,11 +1534,18 @@
       "linkTypes": [
         {
           "apiName": "parentProject",
-          "cardinality": "ONE",
+          "cardinality": "MANY",
           "displayName": "parentProject",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BimProject.project-binds-integration.IntegrationBinding",
+          "linkTypeRid": "ri.IntegrationBinding.binds-to-project.BimProject",
           "objectTypeApiName": "BimProject",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "parentFamily",
+          "cardinality": "MANY",
+          "displayName": "parentFamily",
+          "linkTypeRid": "ri.IntegrationBinding.references-family-in-binding.FamilyDefinition",
+          "objectTypeApiName": "FamilyDefinition",
           "status": "ACTIVE"
         }
       ],
@@ -1305,7 +1553,7 @@
         "aliases": [],
         "apiName": "IntegrationBinding",
         "datasources": [],
-        "description": "A binding record that connects the editor app to external services such as kotoba-lang/bim, IFC exchange, or cloud collaboration.",
+        "description": "A binding connecting the BIM editor to an external service or data source.",
         "displayName": "Integration Binding",
         "icon": {
           "color": "#2D72D2",
@@ -1315,12 +1563,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "bindingProtocol": {
+          "bindingType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BindingProtocol",
-            "rid": "ri.IntegrationBinding.bindingProtocol",
+            "displayName": "BindingType",
+            "rid": "ri.IntegrationBinding.bindingType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IntegrationBinding.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1345,6 +1605,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.IntegrationBinding.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "endpointUrl": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EndpointUrl",
+            "rid": "ri.IntegrationBinding.endpointUrl",
             "status": {
               "type": "active"
             },
@@ -1387,18 +1659,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEnabled": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsEnabled",
-            "rid": "ri.IntegrationBinding.isEnabled",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "lastSyncedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1411,12 +1671,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetService": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetService",
-            "rid": "ri.IntegrationBinding.targetService",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IntegrationBinding.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IntegrationBinding.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1457,7 +1729,7 @@
     "InteractionSession": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1467,19 +1739,19 @@
       "linkTypes": [
         {
           "apiName": "parentProject",
-          "cardinality": "ONE",
+          "cardinality": "MANY",
           "displayName": "parentProject",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BimProject.project-has-interaction.InteractionSession",
+          "linkTypeRid": "ri.InteractionSession.operates-on-project.BimProject",
           "objectTypeApiName": "BimProject",
           "status": "ACTIVE"
         },
         {
-          "apiName": "selectedFamilies",
-          "cardinality": "MANY",
-          "displayName": "selectedFamilies",
-          "linkTypeRid": "ri.InteractionSession.interaction-selects-family.FamilyDefinition",
-          "objectTypeApiName": "FamilyDefinition",
+          "apiName": "childPanels",
+          "cardinality": "ONE",
+          "displayName": "childPanels",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.UiPanelConfig.configures-panel-for-session.InteractionSession",
+          "objectTypeApiName": "UiPanelConfig",
           "status": "ACTIVE"
         }
       ],
@@ -1487,7 +1759,7 @@
         "aliases": [],
         "apiName": "InteractionSession",
         "datasources": [],
-        "description": "A user interaction session within the editor that captures viewport events, selection state, and orchestration commands.",
+        "description": "An active editor interaction session capturing user actions and viewport state.",
         "displayName": "Interaction Session",
         "icon": {
           "color": "#2D72D2",
@@ -1497,6 +1769,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "actionCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ActionCount",
+            "rid": "ri.InteractionSession.actionCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.InteractionSession.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1557,24 +1853,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "selectionCount": {
+          "isActive": {
             "dataType": {
-              "type": "integer"
+              "type": "boolean"
             },
-            "displayName": "SelectionCount",
-            "rid": "ri.InteractionSession.selectionCount",
+            "displayName": "IsActive",
+            "rid": "ri.InteractionSession.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sessionState": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SessionState",
-            "rid": "ri.InteractionSession.sessionState",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.InteractionSession.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.InteractionSession.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SessionMode",
+            "rid": "ri.InteractionSession.sessionMode",
             "status": {
               "type": "active"
             },
@@ -1617,12 +1937,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "viewportMode": {
+          "viewportZoomLevel": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "ViewportMode",
-            "rid": "ri.InteractionSession.viewportMode",
+            "displayName": "ViewportZoomLevel",
+            "rid": "ri.InteractionSession.viewportZoomLevel",
             "status": {
               "type": "active"
             },
@@ -1639,7 +1959,7 @@
     "UiPanelConfig": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1648,12 +1968,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentProject",
-          "cardinality": "ONE",
-          "displayName": "parentProject",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BimProject.project-renders-panel.UiPanelConfig",
-          "objectTypeApiName": "BimProject",
+          "apiName": "parentSession",
+          "cardinality": "MANY",
+          "displayName": "parentSession",
+          "linkTypeRid": "ri.UiPanelConfig.configures-panel-for-session.InteractionSession",
+          "objectTypeApiName": "InteractionSession",
           "status": "ACTIVE"
         }
       ],
@@ -1661,7 +1980,7 @@
         "aliases": [],
         "apiName": "UiPanelConfig",
         "datasources": [],
-        "description": "Configuration record for a panel in the editor workspace (authoring rail, inspector, viewport).",
+        "description": "Configuration for a left-rail or floating UI panel in the editor workspace.",
         "displayName": "UI Panel Configuration",
         "icon": {
           "color": "#2D72D2",
@@ -1671,6 +1990,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.UiPanelConfig.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1683,12 +2014,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cssClass": {
+          "dockPosition": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CssClass",
-            "rid": "ri.UiPanelConfig.cssClass",
+            "displayName": "DockPosition",
+            "rid": "ri.UiPanelConfig.dockPosition",
             "status": {
               "type": "active"
             },
@@ -1755,24 +2086,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "layoutOrder": {
+          "lastConfiguredAt": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "LayoutOrder",
-            "rid": "ri.UiPanelConfig.layoutOrder",
+            "displayName": "LastConfiguredAt",
+            "rid": "ri.UiPanelConfig.lastConfiguredAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "panelName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PanelName",
-            "rid": "ri.UiPanelConfig.panelName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.UiPanelConfig.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "panelId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PanelId",
+            "rid": "ri.UiPanelConfig.panelId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "panelWidthPx": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PanelWidthPx",
+            "rid": "ri.UiPanelConfig.panelWidthPx",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.UiPanelConfig.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1809,54 +2176,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "bimAuthoringWorkspaceGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "bimAuthoringWorkspaceGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.bim-authoring-workspace-to-repository-anchor.BimProject",
+          "objectTypeApiName": "BimProject",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "bimAuthoringWorkspaceDomainItems",
+          "cardinality": "MANY",
+          "displayName": "bimAuthoringWorkspaceDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.bim-authoring-workspace-to-canonical-parent.BimProject",
+          "objectTypeApiName": "BimProject",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiBimEditor",
-    "description": "Ontology for the kami-app-bim-editor workspace that orchestrates building model authoring, family editing, project management, and interaction through the kotoba-lang/bim library stack.",
-    "displayName": "BIM Authoring Workspace Ontology",
+    "description": "Ontology for the kami-app-bim-editor workspace covering BIM project authoring, parametric family definitions, external integration bindings, interaction sessions, and UI panel configuration.",
+    "displayName": "BIM Editor Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-bim-editor-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -6,103 +6,122 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-bim-editor")
   (:iri-base "https://itonami.cloud/ns/bim-authoring-workspace#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :bim-authoring-workspace/BimProject
     (:extends [:kotoba/Resource])
-    (:implements [:bim-authoring-workspace/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :bim-authoring-workspace/entityId)
-    (:required [:bim-authoring-workspace/entityId :bim-authoring-workspace/projectName :bim-authoring-workspace/isicRev5Code :bim-authoring-workspace/domainSlug :bim-authoring-workspace/isActive])
-    (:invariant "A BimProject must contain at least one FamilyDefinition before any InteractionSession can be started.")
-    (:meaning "aggregate-root"))
+    (:required [:bim-authoring-workspace/entityId :bim-authoring-workspace/projectName :bim-authoring-workspace/ifcSchemaVersion :bim-authoring-workspace/totalElementCount :bim-authoring-workspace/lastModifiedAt :bim-authoring-workspace/isArchived])
+    (:invariant "A BimProject must have at least one FamilyDefinition before it can transition to the review state.")
+    (:meaning "governs the state transitions of a BIM project from authoring through review to archival"))
 
   (class :bim-authoring-workspace/FamilyDefinition
     (:extends [:kotoba/Resource])
-    (:implements [:bim-authoring-workspace/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :bim-authoring-workspace/entityId)
-    (:required [:bim-authoring-workspace/entityId :bim-authoring-workspace/familyName :bim-authoring-workspace/ifcClass :bim-authoring-workspace/parameterCount :bim-authoring-workspace/lastModified])
-    (:invariant "A FamilyDefinition must have parameterCount >= 0 and its ifcClass must match a valid ISO 16739 class identifier.")
-    (:meaning "domain-invariant"))
-
-  (class :bim-authoring-workspace/InteractionSession
-    (:extends [:kotoba/Resource])
-    (:implements [:bim-authoring-workspace/DomainGovernedArtifact])
-    (:primary-key :bim-authoring-workspace/entityId)
-    (:required [:bim-authoring-workspace/entityId :bim-authoring-workspace/sessionState :bim-authoring-workspace/viewportMode :bim-authoring-workspace/selectionCount :bim-authoring-workspace/startedAt])
-    (:invariant "An InteractionSession transitions only through the sequence: idle -> active -> paused -> active -> idle.")
-    (:meaning "state-machine"))
+    (:required [:bim-authoring-workspace/entityId :bim-authoring-workspace/familyName :bim-authoring-workspace/ifcClass :bim-authoring-workspace/parametricCount :bim-authoring-workspace/defaultMaterialDensity])
+    (:invariant "An IntegrationBinding with egressPermitted=false must not have a validationDigest that grants VALIDATE_AND_EXECUTE.")
+    (:meaning "enforces the green-cross ADR-2608130100 egress posture on all IntegrationBinding objects"))
 
   (class :bim-authoring-workspace/IntegrationBinding
     (:extends [:kotoba/Resource])
-    (:implements [:bim-authoring-workspace/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :bim-authoring-workspace/entityId)
-    (:required [:bim-authoring-workspace/entityId :bim-authoring-workspace/targetService :bim-authoring-workspace/bindingProtocol :bim-authoring-workspace/isEnabled :bim-authoring-workspace/lastSyncedAt])
-    (:invariant "An IntegrationBinding cannot be enabled (isEnabled=true) unless lastSyncedAt is non-null.")
-    (:meaning "precondition"))
+    (:required [:bim-authoring-workspace/entityId :bim-authoring-workspace/bindingType :bim-authoring-workspace/endpointUrl :bim-authoring-workspace/lastSyncedAt])
+    (:invariant "viewportZoomLevel must be within the range [0.0, 10.0] at all times.")
+    (:meaning "ensures that InteractionSession viewport state remains coherent with the WebGPU render stack"))
+
+  (class :bim-authoring-workspace/InteractionSession
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :bim-authoring-workspace/entityId)
+    (:required [:bim-authoring-workspace/entityId :bim-authoring-workspace/sessionMode :bim-authoring-workspace/viewportZoomLevel :bim-authoring-workspace/isActive :bim-authoring-workspace/startedAt :bim-authoring-workspace/actionCount])
+    (:invariant "A panel with dockPosition='floating' must have isVisible=true; a panel with isVisible=false must have panelWidthPx=0.")
+    (:meaning "maintains valid dock configurations for UiPanelConfig objects"))
 
   (class :bim-authoring-workspace/UiPanelConfig
     (:extends [:kotoba/Resource])
-    (:implements [:bim-authoring-workspace/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :bim-authoring-workspace/entityId)
-    (:required [:bim-authoring-workspace/entityId :bim-authoring-workspace/panelName :bim-authoring-workspace/isVisible :bim-authoring-workspace/layoutOrder :bim-authoring-workspace/cssClass])
-    (:invariant "All UiPanelConfig records under a single BimProject must have unique layoutOrder values.")
-    (:meaning "domain-invariant"))
+    (:required [:bim-authoring-workspace/entityId :bim-authoring-workspace/panelId :bim-authoring-workspace/isVisible :bim-authoring-workspace/dockPosition :bim-authoring-workspace/panelWidthPx :bim-authoring-workspace/lastConfiguredAt])
+    (:invariant "parametricCount must be greater than zero for any FamilyDefinition with an ifcClass that is not 'IfcSpatialStructureElement'.")
+    (:meaning "guarantees that every FamilyDefinition has a complete parametric parameter set"))
 
-  (relation :bim-authoring-workspace/projectContainsFamily
+  (relation :bim-authoring-workspace/containsFamilyDefinition
     (:from :bim-authoring-workspace/BimProject)
     (:to :bim-authoring-workspace/FamilyDefinition)
     (:foreign-key :bim-authoring-workspace/entityId))
 
-  (relation :bim-authoring-workspace/projectHasInteraction
-    (:from :bim-authoring-workspace/BimProject)
+  (relation :bim-authoring-workspace/bindsToProject
+    (:from :bim-authoring-workspace/IntegrationBinding)
+    (:to :bim-authoring-workspace/BimProject)
+    (:foreign-key :bim-authoring-workspace/entityId))
+
+  (relation :bim-authoring-workspace/operatesOnProject
+    (:from :bim-authoring-workspace/InteractionSession)
+    (:to :bim-authoring-workspace/BimProject)
+    (:foreign-key :bim-authoring-workspace/entityId))
+
+  (relation :bim-authoring-workspace/configuresPanelForSession
+    (:from :bim-authoring-workspace/UiPanelConfig)
     (:to :bim-authoring-workspace/InteractionSession)
     (:foreign-key :bim-authoring-workspace/entityId))
 
-  (relation :bim-authoring-workspace/projectBindsIntegration
-    (:from :bim-authoring-workspace/BimProject)
-    (:to :bim-authoring-workspace/IntegrationBinding)
-    (:foreign-key :bim-authoring-workspace/entityId))
-
-  (relation :bim-authoring-workspace/projectRendersPanel
-    (:from :bim-authoring-workspace/BimProject)
-    (:to :bim-authoring-workspace/UiPanelConfig)
-    (:foreign-key :bim-authoring-workspace/entityId))
-
-  (relation :bim-authoring-workspace/interactionSelectsFamily
-    (:from :bim-authoring-workspace/InteractionSession)
+  (relation :bim-authoring-workspace/referencesFamilyInBinding
+    (:from :bim-authoring-workspace/IntegrationBinding)
     (:to :bim-authoring-workspace/FamilyDefinition)
     (:foreign-key :bim-authoring-workspace/entityId))
+
+  (cross-relation :bim-authoring-workspace/bimAuthoringWorkspaceToRepositoryAnchor
+    (:from :bim-authoring-workspace/BimProject)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :bim-authoring-workspace/repositoryAnchorId))
+
+  (cross-relation :bim-authoring-workspace/bimAuthoringWorkspaceToCanonicalParent
+    (:from :bim-authoring-workspace/BimProject)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :bim-authoring-workspace/canonicalTargetId))
 
   (action :bim-authoring-workspace/create-bim-project
     (:target :bim-authoring-workspace/BimProject)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new BIM project with ISIC Rev.5 classification and domain slug assignment."))
+    (:meaning "Initialises a new BIM project with a specified IFC schema version and project name."))
 
   (action :bim-authoring-workspace/define-family-parametric
     (:target :bim-authoring-workspace/FamilyDefinition)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates or updates a parametric family definition with IFC class mapping."))
-
-  (action :bim-authoring-workspace/start-interaction-session
-    (:target :bim-authoring-workspace/InteractionSession)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Initiates a new editor interaction session bound to a project viewport."))
+    (:meaning "Creates or updates a parametric family definition within a BIM project, setting IFC class and material density."))
 
   (action :bim-authoring-workspace/bind-external-integration
     (:target :bim-authoring-workspace/IntegrationBinding)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Establishes a new integration binding between the editor and an external BIM service."))
+    (:meaning "Establishes a new integration binding between the BIM editor and an external service, enforcing egress policy."))
+
+  (action :bim-authoring-workspace/start-interaction-session
+    (:target :bim-authoring-workspace/InteractionSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Opens a new editor interaction session in the specified mode against a BIM project."))
 
   (action :bim-authoring-workspace/configure-ui-panel
     (:target :bim-authoring-workspace/UiPanelConfig)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Updates visibility, layout order, and CSS class for a workspace panel."))
+    (:meaning "Updates the visibility, dock position, or width of an editor UI panel."))
 
 )

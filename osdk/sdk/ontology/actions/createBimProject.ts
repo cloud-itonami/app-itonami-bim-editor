@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace createBimProject {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    domainSlug: {
-      displayName: 'DomainSlug';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,16 +47,28 @@ export namespace createBimProject {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    ifcSchemaVersion: {
+      displayName: 'IfcSchemaVersion';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    isArchived: {
+      displayName: 'IsArchived';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    isicRev5Code: {
-      displayName: 'IsicRev5Code';
+    lastModifiedAt: {
+      displayName: 'LastModifiedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     projectName: {
@@ -64,6 +76,18 @@ export namespace createBimProject {
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    totalElementCount: {
+      displayName: 'TotalElementCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,12 +104,12 @@ export namespace createBimProject {
   };
 
   /**
-   * Creates a new BIM project with ISIC Rev.5 classification and domain slug assignment.
+   * Initialises a new BIM project with a specified IFC schema version and project name.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly domainSlug: ActionParam.PrimitiveType<'string'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -95,11 +119,19 @@ export namespace createBimProject {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ifcSchemaVersion: ActionParam.PrimitiveType<'string'>;
 
-    readonly isicRev5Code: ActionParam.PrimitiveType<'string'>;
+    readonly isArchived?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly lastModifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly projectName: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly totalElementCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace createBimProject {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new BIM project with ISIC Rev.5 classification and domain slug assignment.
+     * Initialises a new BIM project with a specified IFC schema version and project name.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: createBimProject.Params,
@@ -124,28 +156,32 @@ export namespace createBimProject {
 }
 
 /**
- * Creates a new BIM project with ISIC Rev.5 classification and domain slug assignment.
+ * Initialises a new BIM project with a specified IFC schema version and project name.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} domainSlug
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} isicRev5Code
+ * @param {ActionParam.PrimitiveType<"string">} ifcSchemaVersion
+ * @param {ActionParam.PrimitiveType<"boolean">} [isArchived]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastModifiedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} projectName
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} totalElementCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface createBimProject extends ActionDefinition<createBimProject.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'createBimProject';
-    description: 'Creates a new BIM project with ISIC Rev.5 classification and domain slug assignment.';
+    description: 'Initialises a new BIM project with a specified IFC schema version and project name.';
     displayName: 'Create BIM Project';
     modifiedEntities: {
       BimProject: {

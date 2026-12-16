@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-bim-editor under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,20 +128,24 @@ export const objBimProject = defineObject({
   apiName: "BimProject",
   displayName: "BIM Project",
   pluralDisplayName: "BIM Projects",
-  description: "A top-level building information modeling project that aggregates families, interactions, and authored building models.",
+  description: "A top-level building information modelling project authored in the editor workspace.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     projectName: str(),
-    isicRev5Code: str(),
-    domainSlug: str(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    ifcSchemaVersion: str(),
+    totalElementCount: int(),
+    lastModifiedAt: ts(),
+    isArchived: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,7 +155,7 @@ export const objFamilyDefinition = defineObject({
   apiName: "FamilyDefinition",
   displayName: "Family Definition",
   pluralDisplayName: "Family Definitions",
-  description: "A parametric family definition used in the building model, authored via the family_editor module.",
+  description: "A parametric building element family (e.g. door, wall, beam) defined within a BIM project.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -115,35 +163,15 @@ export const objFamilyDefinition = defineObject({
     entityId: str(),
     familyName: str(),
     ifcClass: str(),
-    parameterCount: int(),
-    lastModified: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objInteractionSession = defineObject({
-  apiName: "InteractionSession",
-  displayName: "Interaction Session",
-  pluralDisplayName: "Interaction Sessions",
-  description: "A user interaction session within the editor that captures viewport events, selection state, and orchestration commands.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    sessionState: str(),
-    viewportMode: str(),
-    selectionCount: int(),
-    startedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    parametricCount: int(),
+    defaultMaterialDensity: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -153,20 +181,49 @@ export const objIntegrationBinding = defineObject({
   apiName: "IntegrationBinding",
   displayName: "Integration Binding",
   pluralDisplayName: "Integration Bindings",
-  description: "A binding record that connects the editor app to external services such as kotoba-lang/bim, IFC exchange, or cloud collaboration.",
+  description: "A binding connecting the BIM editor to an external service or data source.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    targetService: str(),
-    bindingProtocol: str(),
-    isEnabled: bool(),
+    bindingType: str(),
+    endpointUrl: str(),
     lastSyncedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objInteractionSession = defineObject({
+  apiName: "InteractionSession",
+  displayName: "Interaction Session",
+  pluralDisplayName: "Interaction Sessions",
+  description: "An active editor interaction session capturing user actions and viewport state.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    sessionMode: str(),
+    viewportZoomLevel: dbl(),
+    isActive: bool(),
+    startedAt: ts(),
+    actionCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -176,83 +233,55 @@ export const objUiPanelConfig = defineObject({
   apiName: "UiPanelConfig",
   displayName: "UI Panel Configuration",
   pluralDisplayName: "UI Panel Configurations",
-  description: "Configuration record for a panel in the editor workspace (authoring rail, inspector, viewport).",
+  description: "Configuration for a left-rail or floating UI panel in the editor workspace.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    panelName: str(),
+    panelId: str(),
     isVisible: bool(),
-    layoutOrder: int(),
-    cssClass: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    dockPosition: str(),
+    panelWidthPx: int(),
+    lastConfiguredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkProjectContainsFamily = defineLink({
-  apiName: "projectContainsFamily",
+export const linkContainsFamilyDefinition = defineLink({
+  apiName: "containsFamilyDefinition",
   one: {
     object: objBimProject,
     metadata: {
-      apiName: "families",
-      displayName: "families",
-      pluralDisplayName: "families",
+      apiName: "parentProject",
+      displayName: "parentProject",
+      pluralDisplayName: "parentProject",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objFamilyDefinition,
     metadata: {
-      apiName: "parentProject",
-      displayName: "parentProject",
-      pluralDisplayName: "parentProject",
+      apiName: "childFamilies",
+      displayName: "childFamilies",
+      pluralDisplayName: "childFamilies",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProjectHasInteraction = defineLink({
-  apiName: "projectHasInteraction",
+export const linkBindsToProject = defineLink({
+  apiName: "bindsToProject",
   one: {
-    object: objBimProject,
-    metadata: {
-      apiName: "interactionSessions",
-      displayName: "interactionSessions",
-      pluralDisplayName: "interactionSessions",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objInteractionSession,
-    metadata: {
-      apiName: "parentProject",
-      displayName: "parentProject",
-      pluralDisplayName: "parentProject",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkProjectBindsIntegration = defineLink({
-  apiName: "projectBindsIntegration",
-  one: {
-    object: objBimProject,
-    metadata: {
-      apiName: "integrationBindings",
-      displayName: "integrationBindings",
-      pluralDisplayName: "integrationBindings",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objIntegrationBinding,
     metadata: {
       apiName: "parentProject",
@@ -261,22 +290,22 @@ export const linkProjectBindsIntegration = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkProjectRendersPanel = defineLink({
-  apiName: "projectRendersPanel",
-  one: {
+  toMany: {
     object: objBimProject,
     metadata: {
-      apiName: "panelConfigs",
-      displayName: "panelConfigs",
-      pluralDisplayName: "panelConfigs",
+      apiName: "childBindings",
+      displayName: "childBindings",
+      pluralDisplayName: "childBindings",
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: objUiPanelConfig,
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkOperatesOnProject = defineLink({
+  apiName: "operatesOnProject",
+  one: {
+    object: objInteractionSession,
     metadata: {
       apiName: "parentProject",
       displayName: "parentProject",
@@ -284,43 +313,121 @@ export const linkProjectRendersPanel = defineLink({
       visibility: "NORMAL",
     },
   },
+  toMany: {
+    object: objBimProject,
+    metadata: {
+      apiName: "childSessions",
+      displayName: "childSessions",
+      pluralDisplayName: "childSessions",
+      visibility: "NORMAL",
+    },
+  },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkInteractionSelectsFamily = defineLink({
-  apiName: "interactionSelectsFamily",
+export const linkConfiguresPanelForSession = defineLink({
+  apiName: "configuresPanelForSession",
   one: {
+    object: objUiPanelConfig,
+    metadata: {
+      apiName: "parentSession",
+      displayName: "parentSession",
+      pluralDisplayName: "parentSession",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objInteractionSession,
     metadata: {
-      apiName: "selectedFamilies",
-      displayName: "selectedFamilies",
-      pluralDisplayName: "selectedFamilies",
+      apiName: "childPanels",
+      displayName: "childPanels",
+      pluralDisplayName: "childPanels",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkReferencesFamilyInBinding = defineLink({
+  apiName: "referencesFamilyInBinding",
+  one: {
+    object: objIntegrationBinding,
+    metadata: {
+      apiName: "parentFamily",
+      displayName: "parentFamily",
+      pluralDisplayName: "parentFamily",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objFamilyDefinition,
     metadata: {
-      apiName: "selectingSession",
-      displayName: "selectingSession",
-      pluralDisplayName: "selectingSession",
+      apiName: "childBindings",
+      displayName: "childBindings",
+      pluralDisplayName: "childBindings",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "bimAuthoringWorkspaceToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "bimAuthoringWorkspaceGovernedRecords",
+      displayName: "bimAuthoringWorkspaceGovernedRecords",
+      pluralDisplayName: "bimAuthoringWorkspaceGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objBimProject,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "bimAuthoringWorkspaceToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "bimAuthoringWorkspaceDomainItems",
+      displayName: "bimAuthoringWorkspaceDomainItems",
+      pluralDisplayName: "bimAuthoringWorkspaceDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objBimProject,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionCreateBimProject = defineCreateObjectAction({
   objectType: objBimProject,
   apiName: "create-bim-project",
   displayName: "Create BIM Project",
-  description: "Creates a new BIM project with ISIC Rev.5 classification and domain slug assignment.",
+  description: "Initialises a new BIM project with a specified IFC schema version and project name.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     projectName: reqStr(),
-    isicRev5Code: reqStr(),
-    domainSlug: reqStr(),
+    ifcSchemaVersion: reqStr(),
+    totalElementCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -332,33 +439,14 @@ export const actionCreateBimProject = defineCreateObjectAction({
 export const actionDefineFamilyParametric = defineCreateObjectAction({
   objectType: objFamilyDefinition,
   apiName: "define-family-parametric",
-  displayName: "Define Family Parameters",
-  description: "Creates or updates a parametric family definition with IFC class mapping.",
+  displayName: "Define Family Parametric",
+  description: "Creates or updates a parametric family definition within a BIM project, setting IFC class and material density.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     familyName: reqStr(),
     ifcClass: reqStr(),
-    parameterCount: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionStartInteractionSession = defineCreateObjectAction({
-  objectType: objInteractionSession,
-  apiName: "start-interaction-session",
-  displayName: "Start Interaction Session",
-  description: "Initiates a new editor interaction session bound to a project viewport.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    sessionState: reqStr(),
-    viewportMode: reqStr(),
-    selectionCount: reqInt(),
+    parametricCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -371,13 +459,32 @@ export const actionBindExternalIntegration = defineCreateObjectAction({
   objectType: objIntegrationBinding,
   apiName: "bind-external-integration",
   displayName: "Bind External Integration",
-  description: "Establishes a new integration binding between the editor and an external BIM service.",
+  description: "Establishes a new integration binding between the BIM editor and an external service, enforcing egress policy.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    targetService: reqStr(),
-    bindingProtocol: reqStr(),
-    isEnabled: reqBool(),
+    bindingType: reqStr(),
+    endpointUrl: reqStr(),
+    lastSyncedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionStartInteractionSession = defineCreateObjectAction({
+  objectType: objInteractionSession,
+  apiName: "start-interaction-session",
+  displayName: "Start Interaction Session",
+  description: "Opens a new editor interaction session in the specified mode against a BIM project.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    sessionMode: reqStr(),
+    viewportZoomLevel: reqDbl(),
+    isActive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -390,13 +497,13 @@ export const actionConfigureUiPanel = defineCreateObjectAction({
   objectType: objUiPanelConfig,
   apiName: "configure-ui-panel",
   displayName: "Configure UI Panel",
-  description: "Updates visibility, layout order, and CSS class for a workspace panel.",
+  description: "Updates the visibility, dock position, or width of an editor UI panel.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    panelName: reqStr(),
+    panelId: reqStr(),
     isVisible: reqBool(),
-    layoutOrder: reqInt(),
+    dockPosition: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
